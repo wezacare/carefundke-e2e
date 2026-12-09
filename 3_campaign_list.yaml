@@ -1,0 +1,35 @@
+url: https://carefund.ke
+name: Explore Campaigns
+tags:
+  - Web
+---
+- launchApp
+- tapOn:
+    text: "Decline"
+    optional: true
+
+- tapOn: "Campaigns"
+- assertVisible: "Support trusted local organisations making a real difference in communities across Kenya."
+- assertVisible: "All Campaigns"
+
+- assertVisible: "Featured Campaign"
+
+- tapOn: "Care Fund"
+- assertVisible: "Active Campaigns "
+- assertVisible: "Verified Non-Profit"
+- assertVisible: "About the Foundation"
+- assertVisible: "Care Fund Kenya is a fundraising platform brought to you by WezaCare Solutions (a Kenya Company Limited by Guarantee and US 501(c)(3)) that connects donors with vetted, child-focused nonprofits across Kenya that supports children's homes, orphanages, and family-strengthening programmes. Donations to Care Fund itself sustain the platform: vetting and verifying partner organisations, monitoring impact reporting, and keeping operational costs low so more of every shilling given through the platform reaches children directly."
+
+- scrollUntilVisible:
+    element: "Primary Location"
+
+- tapOn: "View All Campaigns →"
+- assertVisible: "Support trusted local organisations making a real difference in communities across Kenya."
+
+
+
+
+
+
+
+

@@ -1,0 +1,28 @@
+# url: ${BASE_URL}
+url: https://carefund.ke
+name: Explore Campaigns
+tags:
+  - Web
+---
+- launchApp
+- tapOn:
+    text: "Decline"
+    optional: true
+
+- scrollUntilVisible:
+    element: "Simple. Fast."
+- assertVisible: "Fundraising"
+- assertVisible: "Transparent."
+
+- assertVisible: "Care Fund Kenya connects you with verified children's homes and child-focused nonprofits across Kenya. Every gift goes straight to the organisation doing the work, so more children grow up safe, supported and in a loving family."
+
+- assertVisible:
+    id: "fundraise"
+
+- scrollUntilVisible:
+    element: "Donate Now"
+- scrollUntilVisible:
+    element:
+      id: "fundraise"
+
+

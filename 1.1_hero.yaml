@@ -1,0 +1,105 @@
+# url: ${BASE_URL}
+url: https://carefund.ke
+name: Hero
+tags:
+  - Web
+---
+- launchApp
+- tapOn:
+    text: "Decline"
+    optional: true
+
+# Headline, green label, and badges. Amounts below are the Kenyan ladder (KES).
+- assertVisible: "Care starts with us."
+- assertVisible: "Small act."
+- assertVisible: "Big change."
+- assertVisible: "Your donation brings hope, safety, and a better future to children and families in need."
+- assertVisible: "Verified organisations and projects"
+- assertVisible: "Real community impact"
+- assertVisible: "Safe & secure donations"
+- assertTrue:
+    condition: "[].some.call(document.querySelectorAll('p'), function(p){ return p.textContent.trim() === 'Care starts with us.' && getComputedStyle(p).color === 'rgb(37, 129, 59)'; })"
+    label: Care starts with us is green
+- assertTrue:
+    condition: "getComputedStyle(document.getElementById('hero-heading').lastElementChild).color === 'rgb(31, 157, 85)'"
+    label: Big change is green
+- assertTrue:
+    condition: "[].some.call(document.querySelectorAll('a'), function(a){ return a.textContent.indexOf('Explore Campaigns') !== -1 && getComputedStyle(a).backgroundColor === 'rgb(0, 156, 69)'; })"
+    label: Explore Campaigns is a green pill
+
+# Six boxes, smallest first. The 2nd is selected. On this ladder that is KES 1,000.
+- assertVisible: "Make an impact today"
+- assertVisible:
+    id: "Donate KES 500"
+- assertVisible: "Sparks hope"
+- assertVisible:
+    id: "Donate KES 1,000"
+- assertVisible: "Nurtures hope"
+- assertVisible:
+    id: "Donate KES 2,500"
+- assertVisible: "ignites dreams"
+- assertVisible:
+    id: "Donate KES 5,000"
+- assertVisible: "Secures futures"
+- assertVisible:
+    id: "Donate KES 10,000"
+- assertVisible: "Bolsters Care"
+- assertVisible:
+    id: "Enter a custom amount"
+- assertTrue:
+    condition: "(function(){ var boxes = [].filter.call(document.querySelectorAll('button'), function(b){ return (b.getAttribute('aria-label') || '').indexOf('Donate ') === 0; }); return boxes.length === 5 && boxes[1].getAttribute('aria-pressed') === 'true' && [].filter.call(boxes, function(b){ return b.getAttribute('aria-pressed') === 'true'; }).length === 1 && getComputedStyle(boxes[1]).backgroundColor === 'rgb(31, 157, 85)'; })()"
+    label: Second amount is the green one
+
+- assertVisible: "Secure, fast & easy"
+- assertVisible:
+    point: 63%,58%
+- assertVisible:
+    point: 70%,58%
+- assertVisible:
+    point: 77%,58%
+
+- assertVisible: "Every contribution creates real change."
+
+# Donate Now, without changing the amount, opens the default campaign with KES 1,000 filled in.
+- tapOn: "Donate Now"
+- assertTrue:
+    condition: "location.pathname.indexOf('/donate/') === 0 && /amount=1000(?:\\.0+)?(?:&|$)/.test(location.search)"
+    label: Donate Now opens the default campaign with the second amount
+
+- launchApp
+
+# Another amount turns green, and the previous one does not.
+- tapOn:
+    id: "Donate KES 500"
+
+- assertTrue:
+    condition: "(function(){ var boxes = [].filter.call(document.querySelectorAll('button'), function(b){ return (b.getAttribute('aria-label') || '').indexOf('Donate ') === 0; }); return boxes[0].getAttribute('aria-pressed') === 'true' && [].filter.call(boxes, function(b){ return b.getAttribute('aria-pressed') === 'true'; }).length === 1; })()"
+    label: Only the tapped amount is selected
+
+# Other: below the minimum is blocked. Empty does not navigate. A real amount is accepted.
+- tapOn:
+    id: "Enter a custom amount"
+- tapOn: "Enter amount"
+- inputText: "50"
+- assertVisible: "Minimum is KES 100"
+
+- assertTrue:
+    condition: "[].some.call(document.querySelectorAll('button'), function(b){ return b.textContent.indexOf('Donate Now') !== -1 && b.disabled; })"
+    label: Donate Now is blocked under the minimum
+- eraseText
+- assertNotVisible: "Minimum is KES 100"
+- assertTrue:
+    condition: "location.pathname === '/' && [].some.call(document.querySelectorAll('button'), function(b){ return b.textContent.indexOf('Donate Now') !== -1 && b.disabled; })"
+    label: An empty amount stays on the homepage
+- inputText: "200"
+- assertNotVisible: "Minimum is KES 100"
+- tapOn: "Donate Now"
+- assertTrue:
+    condition: "location.pathname.indexOf('/donate/') === 0 && location.search.indexOf('amount=200') !== -1"
+    label: A valid custom amount opens donate with that amount
+
+- launchApp
+- tapOn: "Explore Campaigns"
+- assertTrue:
+    condition: "location.pathname === '/campaigns'"
+    label: Explore Campaigns opens the campaigns page

@@ -1,0 +1,78 @@
+# url: ${BASE_URL}
+url: https://carefund.ke
+name: Homepage load
+tags:
+  - Web
+---
+- launchApp
+
+# 1. Page Load Test
+- extendedWaitUntil:
+    visible: "Small act."
+    timeout: 3000
+    label: Homepage is on screen within 3 seconds
+- tapOn:
+    text: "Decline"
+    optional: true
+    label: Dismiss the cookie banner if it is showing
+- waitForAnimationToEnd
+- assertVisible: "Small act."
+- assertVisible: "Big change."
+# - assertWithAI:
+#     assertion: "Care Fund Kenya homepage hero. White background, green headings and buttons, the words Small act and Big change, a child photo, and a donate card. Same layout and colours as the homepage design. Nothing is overlapping, cut off, or jumping. No broken images or empty grey boxes."
+#     optional: false
+    # label: Hero matches the homepage layout
+
+- scrollUntilVisible:
+    element: "THEY CAN'T"
+
+- scrollUntilVisible:
+    element:
+      text: "Explore Campaigns"
+
+- scrollUntilVisible:
+    element: "Our impact so far"
+
+- scrollUntilVisible:
+    element: "Success Stories"
+
+- scrollUntilVisible:
+    element: "Fundraising"
+
+- scrollUntilVisible:
+    element: "© 2026 Care Fund Kenya. All rights reserved."
+
+# Give late images a few seconds, then check none are broken.
+- evalScript: ${var t = Date.now(); while (Date.now() - t < 5000);}
+- assertTrue:
+    condition: "(function(){ var imgs = document.images; if (!imgs.length) return false; for (var i = 0; i < imgs.length; i++) { if (!imgs[i].complete || imgs[i].naturalWidth === 0) return false; } return true; })()"
+    label: Every image has loaded
+
+# 2. Header Navigation Top Bar
+- tapOn:
+    id: "Care Fund Kenya home"
+
+- tapOn: "Campaigns"
+- assertVisible: "Support trusted local organisations making a real difference in communities across Kenya."
+- assertVisible: "All Campaigns"
+
+- tapOn: "Impact"
+- assertVisible:
+    id: "What Your Giving Has Funded"
+
+- tapOn: "About Us"
+- scrollUntilVisible:
+    element: "Our Vision"
+
+- tapOn:
+    id: "Search campaigns and organizations"
+- inputText: "Support CareFund"
+- assertVisible: "Support Care Fund. Keep hope within reach for families."
+- back
+
+
+
+
+
+
+

@@ -1,0 +1,27 @@
+# url: ${BASE_URL}
+url: https://carefund.ke
+name: Explore Campaigns
+tags:
+  - Web
+---
+- launchApp
+- tapOn:
+    text: "Decline"
+    optional: true
+
+- scrollUntilVisible:
+    element: "View all campaigns"
+- scrollUntilVisible:
+    element: "Our impact so far"
+
+- assertVisible: "Real support. Real people. Lasting change."
+
+- assertVisible: "Campaigns supported"
+
+- assertVisible: "Total funds raised"
+- assertVisible: "Partner organisations"
+- assertVisible: "Donors and growing"
+
+
+
+

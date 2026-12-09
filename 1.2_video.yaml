@@ -1,0 +1,67 @@
+# url: ${BASE_URL}
+url: https://carefund.ke
+name: Video
+tags:
+  - Web
+---
+- launchApp
+- tapOn:
+    text: "Decline"
+    optional: true
+
+- scrollUntilVisible:
+    element: "THEY CAN'T"
+
+# Headline, faces, and the round green play button.
+
+- assertVisible: "THEY CAN'T"
+- assertVisible: "WAIT!"
+- assertVisible: "HELP NOW."
+- scrollUntilVisible:
+    element: "SAVE A CHILD'S"
+- scrollUntilVisible:
+    element: "FUTURE."
+- assertTrue:
+    condition: "[].some.call(document.querySelectorAll('span'), function(s){ return s.textContent.trim() === 'HELP NOW.' && getComputedStyle(s).color === 'rgb(31, 157, 85)'; })"
+    label: HELP NOW is green
+- assertTrue:
+    condition: "(function(){ var button = [].filter.call(document.querySelectorAll('button'), function(b){ return b.getAttribute('aria-label') === 'Watch our story' && b.offsetWidth > 0; })[0]; if (!button) return false; return [].some.call(button.querySelectorAll('span'), function(s){ return getComputedStyle(s).backgroundColor === 'rgb(16, 133, 66)'; }); })()"
+    label: Play button is a green circle
+
+# Play opens the video with sound. Esc closes it and the video is gone.
+- tapOn:
+    id: "brand-video"
+- extendedWaitUntil:
+    visible: "Support Care Fund. Keep hope within reach for families."
+    timeout: 10000
+# Tap area away from video to clos the video
+- tapOn:
+    point: 95%,36%
+
+- assertNotVisible: "Support Care Fund. Keep hope within reach for families."
+- assertVisible: "THEY CAN'T"
+
+
+# Share opens copy, WhatsApp, X and Facebook. Copy link is the play link.
+- tapOn:
+    id: "Share video"
+- assertVisible: "Copy link"
+- assertVisible: "Share campaign"
+
+- assertVisible: "Copy link"
+- tapOn:
+    id: "Small act. Big change.: show sharing options"
+- assertVisible:
+    id: "WhatsApp"
+- assertVisible:
+    id: "Facebook"
+- assertVisible:
+    id: "X"
+- assertVisible: "https://www.carefund.ke/?play=video&ref=share"
+- tapOn: "Copy link"
+- extendedWaitUntil:
+    visible: "Copied"
+    timeout: 10000
+- tapOn:
+    id: "Close"
+

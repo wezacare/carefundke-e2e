@@ -1,0 +1,62 @@
+url: https://carefund.ke
+name: Explore Campaigns
+tags:
+  - Web
+---
+- launchApp
+- tapOn:
+    text: "Decline"
+    optional: true
+
+- tapOn:
+    id: "Search campaigns and organizations"
+
+- tapOn: "Search campaigns, causes, and organizations…"
+- inputText: "Support Care Fund. Keep hope within reach for families."
+
+- tapOn:
+    id: "search-opt-0"
+
+- assertVisible:
+    id: "Support Care Fund. Keep hope within reach for families."
+- assertVisible: "Share Campaign"
+- assertVisible: "View Organisation"
+
+- tapOn: "Share Campaign"
+- assertVisible: "Select an image or graphic to view sharing options."
+- assertVisible: "https://www.carefund.ke/campaigns/support-carefund-keep-hope-within-reach-for-families-3?ref=share"
+- tapOn:
+    id: "Close"
+
+- assertVisible: "Donors"
+- assertVisible: "Kenya"
+- assertVisible: "Your Support Changes Lives"
+- assertVisible: "Together, we can make a lasting difference in the communities we serve."
+
+- assertVisible: "Overview"
+- assertVisible: "How Your Donation Helps"
+
+- scrollUntilVisible:
+    element: "Donate to Unlock"
+- assertVisible: "Gallery"
+
+- assertVisible: "Recent Donors"
+- assertVisible: "Log in to comment"
+
+- scrollUntilVisible:
+    element: "Your donation at work"
+
+- tapOn: "Donate Now"
+- assertVisible: "Your gift supports"
+- assertVisible:
+    text: "Support Care Fund. Keep hope within reach for families."
+    index: 1
+
+
+
+
+
+
+
+
+

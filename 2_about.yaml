@@ -1,0 +1,67 @@
+# url: ${BASE_URL}
+url: https://carefund.ke
+name: Explore Campaigns
+tags:
+  - Web
+---
+- launchApp
+- tapOn:
+    text: "Decline"
+    optional: true
+
+- tapOn: "About Us"
+- scrollUntilVisible:
+    element: "Our Vision"
+- assertVisible: "Our Mission"
+- assertVisible: "Every child in Kenya deserves food, school, and a safe home. We're building the platform that helps donors make it happen."
+- assertVisible: "We connect donors with vetted nonprofits, so your gift reaches the children who need it."
+
+- scrollUntilVisible:
+    element: "Why Choose The Care Fund"
+- assertVisible: "Transparency First"
+- assertVisible: "Verified Organizations"
+- assertVisible: "Community Impact"
+- assertVisible: "Global Reach, Local Change"
+
+- scrollUntilVisible:
+    element: "Track fundraising progress, campaign milestones, donor engagement, and project outcomes in real time."
+- assertVisible: "We partner with trusted nonprofits and community organizations committed to accountability and measurable impact."
+- assertVisible: "Every donation contributes directly to initiatives that improve education, health, safety, and economic opportunity."
+- assertVisible: "While our platform supports causes worldwide, every campaign focuses on creating meaningful change within local communities."
+
+- scrollUntilVisible:
+    element: "How It Works"
+
+- scrollUntilVisible:
+    element: "1. Discover"
+- assertVisible: "Browse campaigns that align with your values and interests."
+
+- assertVisible: "2. Donate"
+- assertVisible: "Support verified organizations through secure and transparent donations."
+
+- assertVisible: "3. Track Progress"
+- assertVisible: "Monitor campaign updates, funding milestones, and community outcomes."
+
+- assertVisible: "4. Create Impact"
+- assertVisible: "See how your contribution helps transform lives and strengthen communities."
+
+- assertVisible: "Our Values"
+- scrollUntilVisible:
+    element: "Compassion"
+- assertVisible: "Integrity"
+- assertVisible: "Collaboration"
+- assertVisible: "Innovation"
+
+- scrollUntilVisible:
+    element: "Join Our Mission"
+
+- assertVisible: "Explore Campaigns →"
+
+
+
+
+
+
+
+
+

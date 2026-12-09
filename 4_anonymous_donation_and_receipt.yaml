@@ -1,0 +1,141 @@
+url: https://carefund.ke
+name: Anonymous donation and receipt
+jsEngine: graaljs
+tags:
+  - Web
+
+---
+- launchApp
+- tapOn:
+    text: "Decline"
+    optional: true
+
+- tapOn:
+    id: "Search campaigns and organizations"
+
+- tapOn: "Search campaigns, causes, and organizations…"
+- inputText: "Support Care Fund. Keep hope within reach for families."
+
+- tapOn:
+    id: "search-opt-0"
+
+- assertVisible:
+    id: "Support Care Fund. Keep hope within reach for families."
+- assertVisible: "Share Campaign"
+- assertVisible: "View Organisation"
+
+- tapOn: "Share Campaign"
+- assertVisible: "Select an image or graphic to view sharing options."
+- assertVisible: "https://www.carefund.ke/campaigns/support-carefund-keep-hope-within-reach-for-families-3?ref=share"
+- tapOn:
+    id: "Close"
+
+- assertVisible: "Kenya"
+- assertVisible: "Your Support Changes Lives"
+- assertVisible: "Together, we can make a lasting difference in the communities we serve."
+
+- assertVisible: "Overview"
+
+- scrollUntilVisible:
+    element: "How Your Donation Helps"
+
+- scrollUntilVisible:
+    element: "Donate to Unlock"
+- assertVisible: "Gallery"
+
+- assertVisible: "Recent Donors"
+- assertVisible: "Log in to comment"
+
+- scrollUntilVisible:
+    element: "Your donation at work"
+
+- tapOn: "Donate Now"
+- assertVisible: "Your gift supports"
+- assertVisible:
+    text: "Support Care Fund. Keep hope within reach for families."
+    index: 1
+
+- tapOn: "1000.00"
+
+- eraseText: 9
+
+- inputText: "10"
+- assertVisible: "KES 10"
+
+- scrollUntilVisible:
+    element: "jane@example.com"
+
+- tapOn: "jane@example.com"
+- inputText: ${DONATION_EMAIL}
+
+- scrollUntilVisible:
+    element: "This is a one-time donation."
+
+- tapOn: "e.g. 0700123456"
+- inputText: ${DONATION_PHONE_NUMBER}
+
+- tapOn:
+    id: "legal-acceptance"
+
+- tapOn: "Send M-Pesa Prompt"
+
+- scrollUntilVisible:
+    element: "STK Push Sent"
+    direction: UP
+
+- extendedWaitUntil:
+    visible: "Thank you for your gift!"
+    timeout: 20000
+    label: Thank you message is on the page
+- assertVisible: "Your donation of  is confirmed."
+- assertVisible: "Create an account to track donations"
+
+- openLink: https://maildrop.cc/inbox/?mailbox=${DONATION_EMAIL}
+
+- extendedWaitUntil:
+    visible: "View Mailbox"
+
+- tapOn: "View Mailbox"
+
+- extendedWaitUntil:
+    visible: "Refresh"
+    timeout: 15000
+    label: Maildrop inbox is open
+
+# Refresh about every 5 seconds. Stop once the receipt is on screen.
+# 12 passes is roughly one minute.
+- repeat:
+    times: 12
+    commands:
+      - runFlow:
+          when:
+            notVisible:
+              text: "Care Fund Kenya <noreply@carefund.ke>"
+          commands:
+            - tapOn: "Refresh"
+            - evalScript: ${var start = Date.now(); while (Date.now() - start < 5000) {}}
+
+- assertVisible: "Thank you for your donation to Care Fund"
+- tapOn: "Care Fund Kenya <noreply@carefund.ke>"
+- assertVisible: "Thank you for your donation!"
+- assertVisible: "Support Care Fund. Keep hope within reach for families."
+- assertVisible: "Care Fund"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
